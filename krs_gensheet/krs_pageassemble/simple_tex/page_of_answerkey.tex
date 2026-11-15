@@ -10,11 +10,20 @@
 \usepackage{parskip}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{upgreek} % first discovered this due to need for \Updelta (triangle)
 \usepackage{relsize}
 \usepackage{wrapfig}
-\usepackage{cancel}
 \usepackage{bm}
+\usepackage{cancel}
 \usepackage{lmodern} % for fontsize. https://tex.stackexchange.com/q/322256/17482
+
+% supposedly here we "patch" lmodern so that Latin Modern extension font is scalable?
+% First we load the font (DeclareFontFamily), otherwise our setting could get overwritten at
+% some later lazy-load time?
+% Then, our DeclareFontShape replaces the built-in/packaged one that makes lmex fixed size.
+\DeclareFontFamily{OMX}{lmex}{}
+\DeclareFontShape{OMX}{lmex}{m}{n}{<-> lmex10}{}
+
 \usepackage{graphicx}
 \graphicspath{ {KRSREPLACEMEIMAGESFOLDERPATH}{KRSREPLACEMESECONDIMAGESFOLDERPATH}{KRSREPLACEMEIMAGESFOLDERPATH3} }
 \usepackage{setspace}
